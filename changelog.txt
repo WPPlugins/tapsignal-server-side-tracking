@@ -1,0 +1,81 @@
+== Changelog of earlier versions ==
+
+= 1.7.0 =
+* "Do not measure these roles" now also holds for orders and their corrections; the FAQ lists what it covers and what it does not. An order placed by an excluded role or on its account is not reported (the purchase, a renewal, a refund, a cancellation, the daily check) and no visitor details are kept on it, a conversion from your own code is not queued for an excluded visitor, and a Gravity Forms entry of an excluded account is not reported whichever way it was created.
+* Nothing is kept on an order or in the cart session while the site is not connected.
+* Gravity Forms: a switch on the plugin screen turns reporting of forms and entries off. What is kept about a visitor on a waiting entry is now also removed after seven days while sending is paused or switched off, and when the plugin is deactivated. Parameters with a known secret or contact name (key, token, email and the like) are removed from the page address before it is stored or sent. Disconnecting stops the plugin from marking new entries.
+* Privacy: a suggested text for your privacy policy, and support for the WordPress tools to export and erase personal data kept on orders.
+* Uninstalling now also cleans every site of a network and the plugin's finished background tasks.
+* The data kept on Gravity Forms entries has new, longer names; existing entries are renamed once on update.
+* An order's marketing choice is only sent when the visitor made one.
+* The readme describes what the plugin and the tracking script send, including the advertising platforms the script can load.
+
+= 1.6.0 =
+* Gravity Forms: a form entry can now be counted the moment Gravity Forms saves it, from your server, instead of in the visitor's browser. It works per form, after you make a tracking rule for that form in The Social Tap. Entries that could not be sent right away are sent later.
+* The plugin screen shows a Gravity Forms card with the number of entries waiting to be sent.
+
+= 1.5.10 =
+* Paid orders now also carry the visitor's Google Analytics session, so a server-side purchase in Google Analytics 4 is credited to the visit and its source instead of "(not set)".
+* Order lines now carry the product name, so Google Analytics 4 lists the products instead of "(not set)".
+* Line prices now follow the same basis as the order value (with tax when the value includes tax) and are rounded to cents, so the products add up to the order in Google Analytics 4.
+* Orders placed in a test browser of a Google test session (Test events in The Social Tap) are marked as tests, so Google Ads validates them without counting a conversion.
+
+= 1.5.9 =
+* Paid orders now carry the visitor's Google Analytics client id (the _ga cookie), so a server-side purchase in Google Analytics 4 joins the visitor's own session instead of counting as a new user.
+
+= 1.5.8 =
+* After an update, the plugin now reports its new version to The Social Tap right away in every installation folder. Before, an install under another folder name was only picked up by the fallback check.
+
+= 1.5.7 =
+* When your own tracking domain goes live, the plugin now switches to it within an hour instead of within a day.
+
+= 1.5.6 =
+* The order received, view order and order pay pages, and any page whose address carries a private key or token, now tell the browser to pass only the shop's address on as the referrer. Before, the next page and the tags on it could see the WooCommerce order key.
+
+= 1.5.5 =
+* A paid order that is cancelled, or marked failed after payment, is now reported like a full refund: the conversion is removed from Google Ads and the revenue is reversed. Before, only refunds were reported and a cancelled order stayed counted.
+* Orders are reported with the time they were paid, not the time the background task ran. Refunds and cancellations carry their own time too.
+* A classic add to cart, which reloads the product page, no longer reports a second product view.
+* The settings screen warns when consent starts as denied and no consent banner plugin is active, because the Meta pixel and Google tag can then never fire.
+* The plugin version reaches The Social Tap right after an update, not only with the daily report.
+
+= 1.5.4 =
+* New `thesocialtap_track` action: report a conversion for a code rule from your own PHP code, server-side, with your order or signup ID so a browser report of the same conversion is counted once.
+* Code rule conversions are sent in the background with retries, signed like order reports, so the page never waits on the request and a failed send is not lost.
+* Orders and refunds that already wait in the queue are no longer queued again by the daily check, and a refund whose order never got through stops after about two days and is marked for attention.
+
+= 1.5.3 =
+* Conversions and customer data reported by the site's own code before the tracking script has loaded (TheSocialTap.track and setUserData) are queued instead of lost, like consent already was.
+* WP Rocket, LiteSpeed Cache and Autoptimize no longer delay or defer the tracking loader, so it is in place before a cookie banner or a thank-you page calls it.
+
+= 1.5.2 =
+* Front-end data is passed with wp_localize_script instead of inline scripts. The tracking loader is now a static file (assets/loader.js); the tracking script, its attributes and the WooCommerce events are unchanged.
+* Uninstalling the plugin now also removes the data it stored on WooCommerce orders and refunds.
+
+= 1.5.1 =
+* The plugin screen shows a "Continue onboarding" card after connecting, which takes you back to your project's setup in The Social Tap. It disappears once the setup there is finished.
+* The status report tells The Social Tap which other tracking plugins are active (PixelYourSite, Meta for WooCommerce, Google for WooCommerce, Site Kit by Google, GTM4WP, Conversios), so the setup can warn about events being sent twice. Activating or deactivating one of them is reported at the next admin page load.
+
+= 1.5.0 =
+* The plugin is now called TapSignal Server-Side Tracking for WooCommerce. It is the WordPress connector of The Social Tap service, made by The Social Tap LLC; nothing changes in how it works or connects.
+
+= 1.4.3 =
+* The status report tells The Social Tap which order total the plugin reports as the conversion value (with or without tax and shipping), so revenue and ROAS figures can say what they include. A changed choice is reported at the next status check.
+
+= 1.4.2 =
+* After disconnecting, the screen shows which account, workspace and project the site was last connected to.
+* The connect page is told which project the site is on, so signing in with an account that cannot see it asks you to switch account before creating a second project.
+
+= 1.4.1 =
+* The connection card shows which account connected the site, its workspace, the project domain and the connection date, so you know where to sign in to change the project.
+* Renamed projects and workspaces update on the plugin screen without reconnecting.
+
+= 1.4.0 =
+* First version submitted to the WordPress.org plugin directory.
+* Settings stay available after connecting; the overview opens in The Social Tap.
+* Lighter page load: Pixel Manager is detected without scanning the plugin list.
+* The tracking script only loads from The Social Tap or a subdomain of your own site.
+* Removed the manual Website ID field and the logged-in member identification.
+
+= 1.3.20 =
+* Earlier versions were distributed directly by The Social Tap.

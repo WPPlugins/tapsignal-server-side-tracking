@@ -1,0 +1,102 @@
+.thesocialtap-wrap .card {
+  max-width: 760px;
+}
+
+.thesocialtap-wrap .card h2 .dashicons {
+  vertical-align: text-bottom;
+}
+
+.thesocialtap-connected-icon {
+  color: #00a32a;
+}
+
+.thesocialtap-actions .button {
+  margin: 0 8px 8px 0;
+}
+
+.thesocialtap-wrap .button.thesocialtap-button-danger {
+  color: #b32d2e;
+  border-color: #b32d2e;
+}
+
+#thesocialtap-disconnect-confirm[hidden] {
+  display: none;
+}
+
+.thesocialtap-settings-title {
+  margin-top: 32px;
+}
+
+.thesocialtap-role {
+  display: inline-block;
+  margin: 0 14px 6px 0;
+}
+
+.thesocialtap-pending {
+  color: #996800;
+}
+
+.thesocialtap-identity {
+  margin: 4px 0 8px;
+  border-collapse: collapse;
+}
+
+.thesocialtap-identity th {
+  padding: 2px 16px 2px 0;
+  text-align: left;
+  font-weight: 400;
+  color: #50575e;
+}
+
+.thesocialtap-identity td {
+  padding: 2px 0;
+  font-weight: 600;
+}
+
+.thesocialtap-previous-title {
+  margin: 16px 0 4px;
+  font-size: 13px;
+}
+
+.thesocialtap-wrap .card.thesocialtap-next-step {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  border: 2px solid #e75f29;
+  border-radius: 8px;
+}
+
+.thesocialtap-next-step-text {
+  flex: 1 1 320px;
+}
+
+.thesocialtap-next-step-text h2 {
+  margin: 4px 0 8px;
+  font-size: 20px;
+}
+
+.thesocialtap-next-step-text p {
+  margin: 0;
+  color: #50575e;
+}
+
+.thesocialtap-wrap .thesocialtap-next-step-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c44a17;
+}
+
+.thesocialtap-wrap .button.button-primary.thesocialtap-next-step-button {
+  background: #e75f29;
+  border-color: #e75f29;
+  white-space: nowrap;
+}
+
+.thesocialtap-wrap .button.button-primary.thesocialtap-next-step-button:hover,
+.thesocialtap-wrap .button.button-primary.thesocialtap-next-step-button:focus {
+  background: #c44a17;
+  border-color: #c44a17;
+}
